@@ -1,5 +1,5 @@
 export class UltraResponse {
-  status: number;
+  status: number | string;
   id: string;
   url: any;
 
