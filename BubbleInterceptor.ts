@@ -4,12 +4,10 @@ import {
   ExecutionContext,
   CallHandler,
 } from '@nestjs/common';
-import { catchError, finalize, map, mergeAll, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { ConfigService } from '@nestjs/config';
 import { extractEndpoint } from './utils/utils';
-import { HttpService } from '@nestjs/axios';
-import { AxiosError } from 'axios';
 import { ProxyService } from './src/proxy.service';
 
 @Injectable()
