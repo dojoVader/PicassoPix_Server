@@ -7,7 +7,6 @@ import * as fs from 'node:fs';
 import * as FormData from 'form-data';
 
 
-
 @Injectable()
 export class ProxyService {
   private readonly currentDirectory: string;
@@ -58,10 +57,6 @@ export class ProxyService {
         },
       })
       .pipe(
-        catchError((error: AxiosError) => {
-          console.log(error.response.data);
-          throw 'An error happened!';
-        }),
         finalize(() => {
           fs.rmSync(
             `${this.currentDirectory}/${image.fieldname}.${imageExtension}`,
@@ -114,10 +109,6 @@ export class ProxyService {
         },
       })
       .pipe(
-        catchError((error: AxiosError) => {
-          console.log(error.response.data);
-          throw 'An error happened!';
-        }),
         finalize(() => {
           fs.rmSync(
             `${this.currentDirectory}/${image.fieldname}.${imageExtension}`,
@@ -170,10 +161,6 @@ export class ProxyService {
         },
       })
       .pipe(
-        catchError((error: AxiosError) => {
-          console.log(error.response.data);
-          throw 'An error happened!';
-        }),
         finalize(() => {
           fs.rmSync(
             `${this.currentDirectory}/${image.fieldname}.${imageExtension}`,
@@ -230,10 +217,6 @@ export class ProxyService {
         },
       })
       .pipe(
-        catchError((error: AxiosError) => {
-          console.log(error.response.data);
-          throw 'An error happened!';
-        }),
         finalize(() => {
           fs.rmSync(
             `${this.currentDirectory}/${image.fieldname}.${imageExtension}`,
@@ -269,10 +252,6 @@ export class ProxyService {
           console.log(response);
           return response;
         }),
-        catchError((error: AxiosError) => {
-          console.log(error.response.data);
-          throw 'An error happened!';
-        }),
       );
   }
 
@@ -302,10 +281,6 @@ export class ProxyService {
         map((response) => {
           console.log(response);
           return response;
-        }),
-        catchError((error: AxiosError) => {
-          console.log(error.response.data);
-          throw 'An error happened!';
         }),
       );
   }

@@ -14,6 +14,7 @@ import { CostController } from './cost.controller';
       load: [configuration],
     }),
     HttpModule,
+
   ],
   controllers: [AppController, CostController],
   providers: [ProxyService],
