@@ -7,14 +7,12 @@ import { HttpModule } from '@nestjs/axios';
 import configuration from './config/configuration';
 import { CostController } from './cost.controller';
 
-
 @Module({
   imports: [
     ConfigModule.forRoot({
       load: [configuration],
     }),
     HttpModule,
-
   ],
   controllers: [AppController, CostController],
   providers: [ProxyService],
