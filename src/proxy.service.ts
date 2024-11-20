@@ -17,6 +17,7 @@ export class ProxyService {
   ) {
     // Get the current directory from the config for file uploads
     this.currentDirectory = configService.get<string>('uploadDir');
+    console.log(this.configService.get('apiKey.picwish'));
   }
 
   picWishAPIProxy(request: Request, body, image: Express.Multer.File) {

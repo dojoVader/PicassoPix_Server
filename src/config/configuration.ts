@@ -27,5 +27,5 @@ export default () => ({
     Enhance: 2400,
   },
   uploadDir: process.env.UPLOAD_DIR,
-  environment: process.env.bubbleUrl,
+  environment: process.env.BUBBLE_URL,
 });
