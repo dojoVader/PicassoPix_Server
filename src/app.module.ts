@@ -11,6 +11,7 @@ import { CostController } from './cost.controller';
   imports: [
     ConfigModule.forRoot({
       load: [configuration],
+      ignoreEnvFile: true,
     }),
     HttpModule,
   ],

@@ -3,6 +3,15 @@ export default () => ({
     picstart: process.env.PICSART_API_BASE_URL,
     picwish: process.env.PICWISH_API_BASE_URL,
   },
+  urls: {
+    removeBg: process.env.PICSART_API_REMOVE_BG,
+    picwish: process.env.PIC_WISH_API,
+  },
+  apiKey: {
+    picwish: process.env.PIC_WISH_API_KEY,
+    picsart: process.env.PICSART_API_KEY,
+    bubble: process.env.BUBBLE_API_KEY
+  },
   api_cost: {
     'AI portrait': 600,
     'AI image generator': 60,
@@ -18,8 +27,5 @@ export default () => ({
     Enhance: 2400,
   },
   uploadDir: process.env.UPLOAD_DIR,
-  environment: {
-    DEV: process.env.DEVELOPMENT,
-    PROD: process.env.PRODUCTION,
-  },
+  environment: process.env.bubbleUrl,
 });

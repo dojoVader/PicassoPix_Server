@@ -20,10 +20,10 @@ export class ProxyService {
   }
 
   picWishAPIProxy(request: Request, body, image: Express.Multer.File) {
-    const picwishUrl = this.configService.get<string>('PICSART_API_REMOVE_BG');
+    const picwishUrl = this.configService.get<string>('urls.removeBg');
 
     const format = request.body['format'];
-    const apiKey = this.configService.get<string>('PICSART_API_KEY');
+    const apiKey = this.configService.get<string>('apiKey.picsart');
     let imageExtension = null;
     if (image.mimetype === 'image/jpeg') {
       imageExtension = 'jpg';
@@ -67,13 +67,13 @@ export class ProxyService {
   }
 
   picWishAPIColorizeProxy(request: Request, body, image: Express.Multer.File) {
-    const picstartUrl = this.configService.get<string>('PIC_WISH_API');
+    const picstartUrl = this.configService.get<string>('urls.picwish');
     // Get the fields from the request body
 
     const sync = request.body['sync'];
     const format = request.body['format'];
     const return_type = request.body['return_type'];
-    const apiKey = this.configService.get<string>('PIC_WISH_API_KEY');
+    const apiKey = this.configService.get<string>('apiKey.picwish');
     let imageExtension = null;
     if (image.mimetype === 'image/jpeg') {
       imageExtension = 'jpg';
@@ -119,13 +119,13 @@ export class ProxyService {
   }
 
   picStartAPIProxy(request: Request, body, image: Express.Multer.File) {
-    const picstartUrl = this.configService.get<string>('PICSART_API_BASE_URL');
+    const picstartUrl = this.configService.get<string>('proxy.picstart');
     // Get the fields from the request body
 
     const upscale_factor = request.body['upscale_factor'];
     const format = request.body['format'];
     const mode = request.body['mode'];
-    const apiKey = this.configService.get<string>('PICSART_API_KEY');
+    const apiKey = this.configService.get<string>('apiKey.picsart');
     let imageExtension = null;
     if (image.mimetype === 'image/jpeg') {
       imageExtension = 'jpg';
@@ -175,13 +175,13 @@ export class ProxyService {
     body,
     image: Express.Multer.File,
   ) {
-    const picstartUrl = this.configService.get<string>('PIC_WISH_API');
+    const picstartUrl = this.configService.get<string>('urls.picwish');
     // Get the fields from the request body
 
     const sync = request.body['sync'];
     const format = request.body['format'];
     const return_type = request.body['return_type'];
-    const apiKey = this.configService.get<string>('PIC_WISH_API_KEY');
+    const apiKey = this.configService.get<string>('apiKey.picwish');
     let imageExtension = null;
     if (image.mimetype === 'image/jpeg') {
       imageExtension = 'jpg';
@@ -227,11 +227,8 @@ export class ProxyService {
   }
 
   bubbleCheckCredit(email: string, id: string) {
-    const BUBBLE_API_KEY = this.configService.get('BUBBLE_API_KEY');
-    const bubbleUrl =
-      this.configService.get('mode') === 'development'
-        ? this.configService.get('DEVELOPMENT')
-        : this.configService.get('PRODUCTION');
+    const BUBBLE_API_KEY = this.configService.get('apiKey.bubble');
+    const bubbleUrl = this.configService.get('environment');
 
     return this.httpService
       .post(
@@ -256,11 +253,8 @@ export class ProxyService {
   }
 
   bubbleHandleCredit(email: string, id: string, cost: number) {
-    const BUBBLE_API_KEY = this.configService.get('BUBBLE_API_KEY');
-    const bubbleUrl =
-      this.configService.get('mode') === 'development'
-        ? this.configService.get('DEVELOPMENT')
-        : this.configService.get('PRODUCTION');
+    const BUBBLE_API_KEY = this.configService.get('apiKey.bubble');
+    const bubbleUrl = this.configService.get('environment');
 
     return this.httpService
       .post(
