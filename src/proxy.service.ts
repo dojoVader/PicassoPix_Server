@@ -1,11 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
-import { catchError, finalize, map } from 'rxjs';
+import { catchError, finalize, map, Observable, of } from 'rxjs';
 import { AxiosError } from 'axios';
 import * as fs from 'node:fs';
 import * as FormData from 'form-data';
-
 
 @Injectable()
 export class ProxyService {
@@ -251,6 +250,18 @@ export class ProxyService {
           return response;
         }),
       );
+  }
+
+  demoResponse() {
+    return of({
+      data: {
+        data: {
+          id: 'c4a0a685-6cce-4910-9003-090d46d10835',
+          url: 'https://wxtechhk.oss-cn-hongkong.aliyuncs.com/tasks/output/colorize/c4a0a685-6cce-4910-9003-090d46d10835.jpg?x-oss-credential=LTAI5tGjJnh66c1txANiRBQN/20241122/cn-hongkong/oss/aliyun_v4_request&x-oss-date=20241122T174503Z&x-oss-expires=3600&x-oss-signature=2fcccde1279c5908014cfabd2083984e23230d4bd0047151891edb79f9755bcc&x-oss-signature-version=OSS4-HMAC-SHA256',
+        },
+        status: 'success',
+      },
+    });
   }
 
   bubbleHandleCredit(email: string, id: string, cost: number) {

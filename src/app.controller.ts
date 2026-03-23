@@ -86,7 +86,7 @@ export class AppController {
     @Req() request: Request,
     @Body() body: any,
     @UploadedFile() image: Express.Multer.File,
-  ): Promise<UltraResponse> {
+  ): Promise<any> {
     const { data } = await firstValueFrom(
       this.proxyService.picStartAPIProxy(request, body, image),
     );
